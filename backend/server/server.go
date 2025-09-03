@@ -6,7 +6,7 @@ import (
 
 	"plenut-backend/internal/middleware"
 	"plenut-backend/pkg/configs"
-	"plenut-backend/server/router"
+	"plenut-backend/server/api"
 
 	"github.com/gin-gonic/gin"
 	log "github.com/sirupsen/logrus"
@@ -26,7 +26,7 @@ func NewServer(cfg *configs.Config, db *gorm.DB) *Server {
 
 	middleware.UseDefault(r, cfg)
 
-	router.SetRouters(r, cfg, db)
+	api.SetRouters(r, cfg, db)
 
 	srv := &http.Server{
 		Addr:           ":" + cfg.Server.HTTPPort,
