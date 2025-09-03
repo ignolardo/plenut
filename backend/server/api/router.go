@@ -3,6 +3,7 @@ package api
 import (
 	"net/http"
 	"plenut-backend/pkg/configs"
+	"plenut-backend/server/api/server"
 
 	"github.com/gin-gonic/gin"
 	"gorm.io/gorm"
@@ -15,6 +16,8 @@ type ResponseSuccess struct {
 }
 
 func SetRouters(r *gin.Engine, cfg *configs.Config, db *gorm.DB) {
+	cR := server.NewCoursesRouter(db, cfg)
+	api := r.Group("/api")
 	{
 		r.GET("/", func(c *gin.Context) {
 			c.JSON(http.StatusOK, &ResponseSuccess{
@@ -23,5 +26,7 @@ func SetRouters(r *gin.Engine, cfg *configs.Config, db *gorm.DB) {
 				Data: gin.H{},
 			})
 		})
+		api.GET("/courses/:id", cR.Get)
+		api.POST("/courses", cR.Create)
 	}
 }
