@@ -26,6 +26,9 @@ func SetRouters(r *gin.Engine, cfg *configs.Config, db *gorm.DB) {
 				Data: gin.H{},
 			})
 		})
+		r.GET("/ping", func(c *gin.Context) {
+			c.String(http.StatusOK, "%s", "pong")
+		})
 		api.GET("/courses/:id", cR.Get)
 		api.POST("/courses", cR.Create)
 		api.DELETE("/courses/:id", cR.Delete)
