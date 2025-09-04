@@ -20,6 +20,10 @@ type CreateCourseRequest struct {
 	State        uint8  `form:"state,default=1" binding:"oneof=0 1"`
 }
 
+type DeleteCourseRequest struct {
+	ID uint32 `form:"id" binding:"required,gte=1"`
+}
+
 type CourseService struct {
 	ctx    context.Context
 	db     *gorm.DB
@@ -45,4 +49,8 @@ func (s *CourseService) GetCourse(param *GetCourseRequest) (*entity.CourseEntity
 	}
 
 	return course, nil
+}
+
+func (s *CourseService) DeleteCourse(param *DeleteCourseRequest) error {
+	return s.domain.DeleteCourse(param.ID)
 }

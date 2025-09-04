@@ -66,3 +66,27 @@ func (cr *CoursesRouter) Get(c *gin.Context) {
 
 	res.Send(course)
 }
+
+func (cr *CoursesRouter) Delete(c *gin.Context) {
+	req := service.DeleteCourseRequest{
+		ID: convert.StrTo(c.Param("id")).MustUInt32(),
+	}
+	res := app.NewResponse(c)
+
+	if app.Validation(c, &req, res) != nil {
+		return
+	}
+
+	s := service.NewCourseService(c.Request.Context(), cr.db)
+	err := s.DeleteCourse(&req)
+	if err != nil && err != gorm.ErrRecordNotFound {
+		logger.WithTrace(c).Errorf("Service could not find desired course: %v", err)
+		res.SendError(errcode.ErrorGetCourseFail)
+		return
+	} else if err == gorm.ErrRecordNotFound {
+		res.SendError(errcode.ErrorGetCourseFail)
+		return
+	}
+
+	res.Send(gin.H{})
+}

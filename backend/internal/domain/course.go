@@ -47,3 +47,7 @@ func (d *CourseDomain) GetCourse(id uint32, state uint8) (*entity.CourseEntity, 
 
 	return cE, nil
 }
+
+func (d *CourseDomain) DeleteCourse(id uint32) error {
+	return d.courseDao.DeleteCourse(id)
+}

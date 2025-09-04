@@ -28,5 +28,6 @@ func SetRouters(r *gin.Engine, cfg *configs.Config, db *gorm.DB) {
 		})
 		api.GET("/courses/:id", cR.Get)
 		api.POST("/courses", cR.Create)
+		api.DELETE("/courses/:id", cR.Delete)
 	}
 }
