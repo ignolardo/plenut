@@ -1,4 +1,4 @@
-package server
+package admin
 
 import (
 	"plenut-backend/internal/service"
