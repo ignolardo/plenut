@@ -94,5 +94,5 @@ func dbInit(dbc *configs.DatabaseConfig) (*gorm.DB, error) {
 
 func init() {
 	rootCmd.Flags().BoolP("toggle", "t", false, "Help message for toggle")
-	rootCmd.PersistentFlags().StringVar(&cfgFile, "config", "./config.yml", "config file (default is ./config.yaml)")
+	rootCmd.PersistentFlags().StringVar(&cfgFile, "config", "./configs/config.yml", "config file (default is ./config.yaml)")
 }

@@ -8,7 +8,7 @@ build:
 	go build -o ./bin/backend.exe ./cmd/main.go
 
 clean:
-	rm ./bin/gin-clean-template
+	rm ./bin/backend.exe
 
 # Start mysql container
 mysql_install:
